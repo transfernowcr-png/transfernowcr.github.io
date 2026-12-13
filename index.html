@@ -170,6 +170,21 @@
   .service-hint { font-size: .8rem; color: #41616a; margin-top: 5px; }
   .link-note-btn { background: none; border: none; color: var(--teal); font-weight: 700; font-size: .8rem; text-decoration: underline; cursor: pointer; padding: 0; margin-top: 4px; display: inline-block; }
 
+  /* EMERGING VIP CUSTOM ORIGIN/DESTINATION NOTE FIELD */
+  .vip-custom-note-box {
+    display: none;
+    background: #fff8ee;
+    border: 1.5px solid var(--orange);
+    border-left: 4px solid var(--orange);
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-bottom: 16px;
+    animation: popFade .22s ease;
+  }
+  .vip-custom-note-box.open { display: block; }
+  .vip-custom-note-label { font-size: .84rem; font-weight: 700; color: var(--teal-dark); margin-bottom: 6px; display: block; }
+  .vip-custom-note-sub { font-size: .78rem; color: #5b4328; margin-top: 5px; }
+
   .mail-status {
     display: none;
     margin-top: 12px;
@@ -320,7 +335,7 @@
       <div class="card">
         <div class="icon">🚙</div>
         <h3 data-i18n="s1.h">Private Airport Shuttle</h3>
-        <p data-i18n="s1.p">Exclusive vehicle for your group (1–4 passengers base rate, +$10 per extra passenger). Depart on your exact flight schedule.</p>
+        <p data-i18n="s1.p">Proportional pricing per passenger ($80 per person) with exclusive vehicle service on your flight schedule.</p>
         <ul>
           <li data-i18n="s1.l1">100% flexible departure time</li>
           <li data-i18n="s1.l2">Complimentary grocery/ATM stop on request</li>
@@ -331,18 +346,18 @@
       <div class="card">
         <div class="icon">💎</div>
         <h3 data-i18n="sVip.h">VIP Luxury 4WD (Max 4 Pax)</h3>
-        <p data-i18n="sVip.p">Up to 4 passengers maximum in a luxury 4WD SUV from Nosara: $240 to Liberia or $450 to San José.</p>
+        <p data-i18n="sVip.p">Up to 4 passengers maximum in a luxury 4WD SUV: $240 Nosara to Daniel Oduber (Liberia) or $450 to Juan Santamaría (SJO).</p>
         <ul>
           <li data-i18n="sVip.l1">Luxury 4WD SUV · Strictly max 4 passengers</li>
-          <li data-i18n="sVip.l2">Nosara → Liberia (LIR): $240 base</li>
-          <li data-i18n="sVip.l3">Nosara → San José (SJO): $450 base</li>
-          <li data-i18n="sVip.l4">Other destinations: contact via WhatsApp or Email</li>
+          <li data-i18n="sVip.l2">Nosara → Daniel Oduber (Liberia - LIR): $240</li>
+          <li data-i18n="sVip.l3">Nosara → Juan Santamaría (SJO): $450</li>
+          <li data-i18n="sVip.l4">Different origin/destination: note opens & attaches to WhatsApp/Email</li>
         </ul>
       </div>
       <div class="card">
         <div class="icon">🚐</div>
         <h3 data-i18n="s2.h">Shared Shuttle (LIR ⇄ Nosara)</h3>
-        <p data-i18n="s2.p">Budget-friendly daily shared shuttle connecting Liberia Airport (LIR) and Nosara hotels.</p>
+        <p data-i18n="s2.p">Budget-friendly daily shared shuttle connecting Liberia Airport (LIR) and Nosara hotels at $80 per person.</p>
         <ul>
           <li data-i18n="s2.l1">Departs Nosara at 9:00 AM</li>
           <li data-i18n="s2.l2">Departs Liberia Airport (LIR) at 3:00 PM</li>
@@ -359,32 +374,32 @@
   <div class="container">
     <div class="sec-title">
       <h2 data-i18n="rates.title">Official Rates</h2>
-      <p data-i18n="rates.sub">Transparent pricing based on standard Nosara shuttle tariffs. Private rates cover 1–4 passengers (+$10 per additional passenger); VIP 4WD covers up to 4 passengers maximum.</p>
+      <p data-i18n="rates.sub">Private & Shared at $80 per person proportionally; VIP Luxury 4WD (max 4 pax) at $240 Nosara–Daniel Oduber (Liberia) and $450 Nosara–Juan Santamaría (SJO).</p>
     </div>
     <div class="price-cards">
       <div class="price-card featured">
         <span class="popular" data-i18n="pop">MOST POPULAR</span>
         <div class="price-head">
-          <h3 data-i18n="pc1.h">🚙 Private Transfers (1–4 Pax)</h3>
-          <small data-i18n="pc1.sub">One-way rate per vehicle · +$10/extra pax</small>
+          <h3 data-i18n="pc1.h">🚙 Private Transfers</h3>
+          <small data-i18n="pc1.sub">Proportional rate · $80/person</small>
         </div>
         <table>
           <thead><tr><th data-i18n="th.destination">Destination / Transfer</th><th data-i18n="th.rate">Rate (USD)</th></tr></thead>
           <tbody id="privateRatesBody"></tbody>
         </table>
-        <div class="price-foot" data-i18n="pc1.foot">✓ Includes A/C, flight monitoring, child seat on request & door-to-door service.</div>
+        <div class="price-foot" data-i18n="pc1.foot">✓ $80 per passenger proportional rate, A/C, flight monitoring & door-to-door service.</div>
       </div>
 
       <div class="price-card">
         <div class="price-head">
           <h3 data-i18n="pcVip.h">💎 VIP Luxury 4WD (Max 4 Pax)</h3>
-          <small data-i18n="pcVip.sub">Luxury 4WD SUV · From Nosara (Max 4 pax)</small>
+          <small data-i18n="pcVip.sub">Luxury 4WD SUV · Max 4 pax · $240 LIR / $450 SJO</small>
         </div>
         <table>
           <thead><tr><th data-i18n="th.destination">Destination / Transfer</th><th data-i18n="th.rate">Rate (USD)</th></tr></thead>
           <tbody id="vipRatesBody"></tbody>
         </table>
-        <div class="price-foot" data-i18n="pcVip.foot">💎 Only Liberia ($240) and San José ($450) from Nosara. Other destinations: contact WhatsApp or Email.</div>
+        <div class="price-foot" data-i18n="pcVip.foot">💎 Only Nosara–Daniel Oduber ($240) and Nosara–Juan Santamaría SJO ($450). Other origin/destination opens a note for WhatsApp/Email.</div>
       </div>
 
       <div class="price-card">
@@ -438,12 +453,12 @@
           <div class="field">
             <label data-i18n="f.type">Service Type *</label>
             <select id="fType" onchange="onServiceTypeChange()">
-              <option value="PRIVATE" data-i18n="opt.private">Private Shuttle (1–4 pax base)</option>
-              <option value="VIP" data-i18n="opt.vip">VIP Luxury 4WD (max 4 pax)</option>
+              <option value="PRIVATE" data-i18n="opt.private">Private Shuttle ($80/person)</option>
+              <option value="VIP" data-i18n="opt.vip">VIP Luxury 4WD (max 4 pax · $240 LIR / $450 SJO)</option>
               <option value="SHARED" data-i18n="opt.shared">Shared Shuttle ($80/person)</option>
             </select>
             <p id="serviceHint" class="service-hint"></p>
-            <button type="button" id="vipOtherDestBtn" class="link-note-btn" style="display:none;" onclick="showVipOtherDestPopup('manual')"></button>
+            <button type="button" id="vipOtherDestBtn" class="link-note-btn" style="display:none;" onclick="openVipCustomNoteBox('manual')"></button>
           </div>
           <div class="field">
             <label data-i18n="f.route">Select Transfer *</label>
@@ -473,7 +488,14 @@
         </div>
         <div class="row">
           <div class="field"><label data-i18n="f.flight">Airline & Flight #</label><input type="text" id="fFlight" placeholder="e.g. UA 1420"></div>
-          <div class="field"><label data-i18n="f.hotel">Hotel / Villa</label><input type="text" id="fHotel" placeholder="e.g. Harmony Hotel / Guiones" oninput="checkVipOtherDestination()"></div>
+          <div class="field"><label data-i18n="f.hotel">Hotel / Villa</label><input type="text" id="fHotel" placeholder="e.g. Harmony Hotel / Guiones" oninput="checkVipCustomOriginDestination()"></div>
+        </div>
+
+        <!-- EMERGING VIP NOTE FIELD WHEN ORIGIN / DESTINATION DIFFERS FROM NOSARA-LIR ($240) OR NOSARA-SJO ($450) -->
+        <div id="vipCustomNoteBox" class="vip-custom-note-box" aria-live="polite">
+          <label for="fVipCustomNote" class="vip-custom-note-label" data-i18n="vipNote.label">📝 VIP 4WD Origin / Destination Note (Different from Nosara–Daniel Oduber $240 or Nosara–SJO $450)</label>
+          <textarea id="fVipCustomNote" rows="2" placeholder="Specify your exact origin and destination (e.g., Tamarindo to Nosara, Santa Teresa to SJO...)" oninput="calcQuote()"></textarea>
+          <p class="vip-custom-note-sub" data-i18n="vipNote.sub">This note will be automatically attached to your WhatsApp and Email booking message.</p>
         </div>
 
         <!-- EMERGING RETURN FIELDS WHEN ROUND-TRIP IS SELECTED -->
@@ -497,12 +519,12 @@
 
         <div class="field">
           <label data-i18n="f.notes">Surfboards, Child Seats or Notes</label>
-          <textarea id="fNotes" rows="2" oninput="checkVipOtherDestination()"></textarea>
+          <textarea id="fNotes" rows="2" oninput="checkVipCustomOriginDestination()"></textarea>
         </div>
 
         <div class="quote-box">
           <span data-i18n="f.est">Estimated Total (USD):</span>
-          <strong id="estTotal">$180 USD</strong>
+          <strong id="estTotal">$160 USD</strong>
         </div>
 
         <div class="field">
@@ -553,15 +575,15 @@
 <!-- POP-UP NOTE FOR OTHER VIP DESTINATIONS -->
 <div id="vipOtherPopup" class="vip-popup-note" role="dialog" aria-live="polite">
   <div class="vip-popup-head">
-    <strong data-i18n="vipPop.title">💎 VIP Luxury 4WD · Custom Destination</strong>
+    <strong data-i18n="vipPop.title">💎 VIP Luxury 4WD · Custom Origin/Destination</strong>
     <button type="button" class="vip-popup-close" onclick="closeVipOtherPopup()" aria-label="Close">✕</button>
   </div>
   <p class="vip-popup-body" data-i18n="vipPop.body">
-    VIP 4WD from Nosara only offers fixed base rates to Liberia ($240) and San José ($450). For another destination, please contact us directly via WhatsApp (+506 8537-3973) or Email (transfernowcr@gmail.com).
+    VIP 4WD applies only two fixed rates: $240 Nosara to Daniel Oduber (Liberia) and $450 to Juan Santamaría (SJO). A note field has opened in the form to attach your custom origin/destination to WhatsApp or Email.
   </p>
   <div class="vip-popup-actions">
-    <a class="btn btn-wa vip-mini-btn" href="https://wa.me/50685373973?text=Hi%20TransferNowCR!%20I%20would%20like%20a%20VIP%204WD%20quote%20from%20Nosara%20to%20another%20destination." target="_blank">💬 WhatsApp</a>
-    <a class="btn btn-primary vip-mini-btn" href="mailto:transfernowcr@gmail.com?subject=VIP%204WD%20Custom%20Destination%20%E2%80%94%20TransferNowCR">📧 Email</a>
+    <button type="button" class="btn btn-primary vip-mini-btn" onclick="focusVipCustomNote()">📝 Edit Note</button>
+    <a class="btn btn-wa vip-mini-btn" href="https://wa.me/50685373973?text=Hi%20TransferNowCR!%20I%20would%20like%20a%20VIP%204WD%20quote%20for%20a%20different%20origin/destination." target="_blank">💬 WhatsApp</a>
   </div>
 </div>
 
@@ -657,11 +679,11 @@
       </div>
 
       <div id="tabRates" class="tab-pane active">
-        <h4 style="margin-bottom:8px;">Private Transfers (1–4 pax base USD)</h4>
+        <h4 style="margin-bottom:8px;">Private Transfers (USD · $80/pax)</h4>
         <div id="admPrivateList"></div>
         <button class="btn btn-primary" style="padding:8px 16px;font-size:.85rem;margin-bottom:18px;" onclick="addPrivateRow()">+ Add Private Transfer</button>
 
-        <h4 style="margin-bottom:8px;">VIP Luxury 4WD (From Nosara · Max 4 pax · Liberia $240 / San José $450)</h4>
+        <h4 style="margin-bottom:8px;">VIP Luxury 4WD (Max 4 pax · $240 Nosara-Daniel Oduber / $450 Nosara-SJO)</h4>
         <div id="admVipList"></div>
         <button class="btn btn-primary" style="padding:8px 16px;font-size:.85rem;margin-bottom:18px;" onclick="addVipRow()">+ Add VIP 4WD Transfer</button>
 
@@ -698,22 +720,23 @@
 <script id="appDataScript">
 const DEFAULT_DATA = {
   vipMaxPax: 4,
+  perPersonRate: 80,
   privateRoutes: [
-    { route: "Liberia Airport (LIR) ⇄ Nosara", price: 180 },
-    { route: "Tamarindo ⇄ Nosara", price: 160 },
-    { route: "Papagayo / Playa Hermosa ⇄ Nosara", price: 180 },
-    { route: "Liberia Downtown ⇄ Nosara", price: 200 },
-    { route: "La Fortuna (Arenal) ⇄ Nosara", price: 300 },
-    { route: "Monteverde ⇄ Nosara", price: 300 },
-    { route: "San José Airport (SJO) ⇄ Nosara", price: 325 },
-    { route: "Santa Teresa ⇄ Nosara", price: 325 },
-    { route: "San José City ⇄ Nosara", price: 350 },
-    { route: "Manuel Antonio ⇄ Nosara", price: 400 }
+    { route: "Liberia Airport (LIR) ⇄ Nosara", price: 80 },
+    { route: "Tamarindo ⇄ Nosara", price: 80 },
+    { route: "Papagayo / Playa Hermosa ⇄ Nosara", price: 80 },
+    { route: "Liberia Downtown ⇄ Nosara", price: 80 },
+    { route: "La Fortuna (Arenal) ⇄ Nosara", price: 80 },
+    { route: "Monteverde ⇄ Nosara", price: 80 },
+    { route: "San José Airport (SJO) ⇄ Nosara", price: 80 },
+    { route: "Santa Teresa ⇄ Nosara", price: 80 },
+    { route: "San José City ⇄ Nosara", price: 80 },
+    { route: "Manuel Antonio ⇄ Nosara", price: 80 }
   ],
   vipRoutes: [
-    { route: "Nosara → Liberia (LIR) · Luxury 4WD", price: 240 },
-    { route: "Nosara → San José (SJO) · Luxury 4WD", price: 450 },
-    { route: "Other Destination (Contact WhatsApp / Email)", price: 0, customOnly: true }
+    { route: "Nosara → Daniel Oduber (Liberia - LIR)", price: 240 },
+    { route: "Nosara → Juan Santamaría (SJO)", price: 450 },
+    { route: "Other Origin / Destination (Add Note)", price: 0, customOnly: true }
   ],
   sharedRoutes: [
     { route: "Nosara → Liberia Airport (LIR)", schedule: "9:00 AM", price: 80 },
@@ -728,8 +751,8 @@ const DEFAULT_DATA = {
     { title: "Samara & Nicoya Peninsula", url: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=900&q=80" }
   ],
   terms: {
-    en: "1. Reservations & Confirmation: Private and VIP 4WD transfers require at least 12 hours advance notice; shared shuttles require 24 hours.\n2. VIP Luxury 4WD Capacity & Routes: Strictly limited to a maximum of 4 passengers per luxury 4WD vehicle from Nosara to Liberia ($240) or San José ($450). Other destinations require direct contact via WhatsApp or Email.\n3. Flight Delays: We monitor all incoming flights at LIR and SJO at no additional cost.\n4. Cancellation Policy: Free cancellation up to 24 hours before pickup. Cancellations within 24 hours are non-refundable.\n5. Payments: A 30% deposit via IBAN, PayPal, or SINPE Móvil confirms your reservation; remaining balance may be paid in cash (USD/CRC) upon pickup.",
-    es: "1. Reservas y Confirmación: Traslados privados y VIP 4WD requieren al menos 12 horas de anticipación; shuttles compartidos requieren 24 horas.\n2. Capacidad y Rutas VIP 4WD de Lujo: Limitado estrictamente a un máximo de 4 pasajeros por vehículo 4WD de lujo desde Nosara a Liberia ($240) o San José ($450). Otros destinos se cotizan contactando por WhatsApp o Correo.\n3. Retrasos de Vuelo: Monitoreamos todos los vuelos en LIR y SJO sin costo adicional.\n4. Política de Cancelación: Cancelación gratuita hasta 24 horas antes de la recogida. Cancelaciones con menos de 24 horas no son reembolsables.\n5. Pagos: Un depósito del 30% vía IBAN, PayPal o SINPE Móvil asegura su cupo; el saldo puede pagarse en efectivo (USD/CRC) al abordar."
+    en: "1. Reservations & Confirmation: Private and VIP 4WD transfers require at least 12 hours advance notice; shared shuttles require 24 hours.\n2. VIP Luxury 4WD Capacity & Routes: Strictly limited to a maximum of 4 passengers per luxury 4WD vehicle ($240 Nosara to Daniel Oduber Liberia or $450 to Juan Santamaría SJO). Different origin or destination opens a note field attached to WhatsApp/Email.\n3. Flight Delays: We monitor all incoming flights at LIR and SJO at no additional cost.\n4. Cancellation Policy: Free cancellation up to 24 hours before pickup. Cancellations within 24 hours are non-refundable.\n5. Payments: A 30% deposit via IBAN, PayPal, or SINPE Móvil confirms your reservation; remaining balance may be paid in cash (USD/CRC) upon pickup.",
+    es: "1. Reservas y Confirmación: Traslados privados y VIP 4WD requieren al menos 12 horas de anticipación; shuttles compartidos requieren 24 horas.\n2. Capacidad y Rutas VIP 4WD de Lujo: Limitado estrictamente a un máximo de 4 pasajeros por vehículo 4WD de lujo ($240 Nosara a Daniel Oduber Liberia o $450 a Juan Santamaría SJO). Si el origen o destino es diferente, se abre una nota que se adjunta al mensaje de WhatsApp o correo.\n3. Retrasos de Vuelo: Monitoreamos todos los vuelos en LIR y SJO sin costo adicional.\n4. Política de Cancelación: Cancelación gratuita hasta 24 horas antes de la recogida. Cancelaciones con menos de 24 horas no son reembolsables.\n5. Pagos: Un depósito del 30% vía IBAN, PayPal o SINPE Móvil asegura su cupo; el saldo puede pagarse en efectivo (USD/CRC) al abordar."
   }
 };
 </script>
@@ -746,23 +769,25 @@ const I18N = {
     "hero.wa": "💬 Book via WhatsApp", "hero.rates": "View Rates ↓",
     "b1": "✈️ Real-time Flight Tracking", "b2": "🚙 Luxury 4WD & A/C Vans", "b3": "🏄 Surfboard Friendly", "b4": "🧒 Free Baby/Child Seats",
     "serv.title": "Our Transportation Services", "serv.sub": "Door-to-door comfort from the airport terminal straight to paradise.",
-    "s1.h": "Private Airport Shuttle", "s1.p": "Exclusive vehicle for your group (1–4 passengers base rate, +$10 per extra passenger). Depart on your exact flight schedule.",
+    "s1.h": "Private Airport Shuttle", "s1.p": "Proportional pricing per passenger ($80 per person) with exclusive vehicle service on your flight schedule.",
     "s1.l1": "100% flexible departure time", "s1.l2": "Complimentary grocery/ATM stop on request", "s1.l3": "Direct hotel & Airbnb drop-off in Nosara", "s1.l4": "No extra fee for flight delays",
-    "sVip.h": "VIP Luxury 4WD (Max 4 Pax)", "sVip.p": "Up to 4 passengers maximum in a luxury 4WD SUV from Nosara: $240 to Liberia or $450 to San José.",
-    "sVip.l1": "Luxury 4WD SUV · Strictly max 4 passengers", "sVip.l2": "Nosara → Liberia (LIR): $240 base", "sVip.l3": "Nosara → San José (SJO): $450 base", "sVip.l4": "Other destinations: contact via WhatsApp or Email",
-    "s2.h": "Shared Shuttle (LIR ⇄ Nosara)", "s2.p": "Budget-friendly daily shared shuttle connecting Liberia Airport (LIR) and Nosara hotels.",
+    "sVip.h": "VIP Luxury 4WD (Max 4 Pax)", "sVip.p": "Up to 4 passengers maximum in a luxury 4WD SUV: $240 Nosara to Daniel Oduber (Liberia) or $450 to Juan Santamaría (SJO).",
+    "sVip.l1": "Luxury 4WD SUV · Strictly max 4 passengers", "sVip.l2": "Nosara → Daniel Oduber (Liberia - LIR): $240", "sVip.l3": "Nosara → Juan Santamaría (SJO): $450", "sVip.l4": "Different origin/destination: note opens & attaches to WhatsApp/Email",
+    "s2.h": "Shared Shuttle (LIR ⇄ Nosara)", "s2.p": "Budget-friendly daily shared shuttle connecting Liberia Airport (LIR) and Nosara hotels at $80 per person.",
     "s2.l1": "Departs Nosara at 9:00 AM", "s2.l2": "Departs Liberia Airport (LIR) at 3:00 PM", "s2.l3": "$80 per person (luggage + surfboard space)", "s2.l4": "Reserve at least 24 hours in advance",
-    "rates.title": "Official Rates", "rates.sub": "Transparent pricing based on standard Nosara shuttle tariffs. Private rates cover 1–4 passengers (+$10 per additional passenger); VIP 4WD covers up to 4 passengers maximum.",
-    "pop": "MOST POPULAR", "pc1.h": "🚙 Private Transfers (1–4 Pax)", "pc1.sub": "One-way rate per vehicle · +$10/extra pax", "pc1.foot": "✓ Includes A/C, flight monitoring, child seat on request & door-to-door service.",
-    "pcVip.h": "💎 VIP Luxury 4WD (Max 4 Pax)", "pcVip.sub": "Luxury 4WD SUV · From Nosara (Max 4 pax)", "pcVip.foot": "💎 Only Liberia ($240) and San José ($450) from Nosara. Other destinations: contact WhatsApp or Email.",
+    "rates.title": "Official Rates", "rates.sub": "Private & Shared at $80 per person proportionally; VIP Luxury 4WD (max 4 pax) at $240 Nosara–Daniel Oduber (Liberia) and $450 Nosara–Juan Santamaría (SJO).",
+    "pop": "MOST POPULAR", "pc1.h": "🚙 Private Transfers", "pc1.sub": "Proportional rate · $80/person", "pc1.foot": "✓ $80 per passenger proportional rate, A/C, flight monitoring & door-to-door service.",
+    "pcVip.h": "💎 VIP Luxury 4WD (Max 4 Pax)", "pcVip.sub": "Luxury 4WD SUV · Max 4 pax · $240 LIR / $450 SJO", "pcVip.foot": "💎 Only Nosara–Daniel Oduber ($240) and Nosara–Juan Santamaría SJO ($450). Other origin/destination opens a note for WhatsApp/Email.",
     "pc2.h": "🚐 Shared Shuttles (Per Person)", "pc2.sub": "Scheduled daily departures · $80/pax", "pc2.foot": "🕘 $80 per person. Please book at least 24 hours prior.",
     "th.destination": "Destination / Transfer", "th.rate": "Rate (USD)", "th.schedule": "Schedule",
     "gal.title": "Explore Guanacaste & Our Fleet", "gal.sub": "Click any card to zoom in. Visuals curated with Nano Banana interactive gallery.",
     "book.title": "Book Your Transfer", "book.sub": "Instant quote calculator + direct WhatsApp & Email dispatch.",
     "f.name": "Full Name *", "f.phone": "WhatsApp / Phone *", "f.email": "Email Address *", "f.type": "Service Type *",
-    "opt.private": "Private Shuttle (1–4 pax base)", "opt.vip": "VIP Luxury 4WD (max 4 pax)", "opt.shared": "Shared Shuttle ($80/person)",
+    "opt.private": "Private Shuttle ($80/person)", "opt.vip": "VIP Luxury 4WD (max 4 pax · $240 LIR / $450 SJO)", "opt.shared": "Shared Shuttle ($80/person)",
     "f.route": "Select Transfer *", "f.pax": "Passengers *", "f.trip": "Trip Direction", "opt.oneway": "One-Way", "opt.round": "Round-Trip",
     "f.date": "Travel Date *", "f.time": "Pickup / Flight Time", "f.flight": "Airline & Flight #", "f.hotel": "Hotel / Villa",
+    "vipNote.label": "📝 VIP 4WD Origin / Destination Note (Different from Nosara–Daniel Oduber $240 or Nosara–SJO $450)",
+    "vipNote.sub": "This note will be automatically attached to your WhatsApp and Email booking message.",
     "ret.title": "↩️ Return Trip Details (Round-Trip)", "ret.date": "Return Date *", "ret.time": "Return Pickup / Flight Time", "ret.flight": "Return Airline & Flight #",
     "f.notes": "Surfboards, Child Seats or Notes", "f.est": "Estimated Total (USD):", "f.agree": "I accept the", "f.termsLink": "Terms & Conditions",
     "f.btnWa": "💬 Send via WhatsApp", "f.btnEmail": "📧 Send via Email",
@@ -772,8 +797,8 @@ const I18N = {
     "how.2": "Click <b>Send via WhatsApp</b> (or Email) — your complete reservation summary is generated automatically.",
     "how.3": "We confirm driver assignment and send payment confirmation via WhatsApp & <b>transfernowcr@gmail.com</b>.",
     "how.4": "Meet your driver holding a personalized <b>TransferNowCR</b> sign at arrivals!",
-    "vipPop.title": "💎 VIP Luxury 4WD · Other Destination",
-    "vipPop.body": "VIP 4WD from Nosara only offers fixed base rates to Liberia ($240) and San José ($450). For another destination, please contact us via WhatsApp (+506 8537-3973) or Email (transfernowcr@gmail.com).",
+    "vipPop.title": "💎 VIP Luxury 4WD · Custom Origin/Destination",
+    "vipPop.body": "VIP 4WD applies only two fixed rates: $240 Nosara to Daniel Oduber (Liberia) and $450 to Juan Santamaría (SJO). A note field has opened in the form to attach your custom origin/destination to WhatsApp or Email.",
     "pay.title": "Payment Methods", "pay.sub": "Flexible payment options. Share your receipt on WhatsApp (+506 8537-3973) to lock in your ride.",
     "pay.c1h": "Costa Rica IBAN Transfer", "pay.c1p": "Direct local bank transfer (USD / CRC)", "pay.copy": "📋 Copy IBAN",
     "pay.c2p": "International cards & PayPal balance", "pay.c2btn": "Pay with PayPal",
@@ -790,23 +815,25 @@ const I18N = {
     "hero.wa": "💬 Reservar por WhatsApp", "hero.rates": "Ver Tarifas ↓",
     "b1": "✈️ Monitoreo de vuelos", "b2": "🚙 4WD de lujo y vans con A/C", "b3": "🏄 Espacio para tablas de surf", "b4": "🧒 Sillas para niños gratis",
     "serv.title": "Nuestros Servicios de Transporte", "serv.sub": "Comodidad puerta a puerta desde la terminal del aeropuerto directo al paraíso.",
-    "s1.h": "Traslado Privado de Aeropuerto", "s1.p": "Vehículo exclusivo para tu grupo (tarifa base 1–4 pasajeros, +$10 por pasajero adicional). Salida según el horario de tu vuelo.",
+    "s1.h": "Traslado Privado de Aeropuerto", "s1.p": "Tarifa proporcional por pasajero ($80 por persona) con vehículo exclusivo según el horario de tu vuelo.",
     "s1.l1": "Horario de salida 100% flexible", "s1.l2": "Parada cortesía en supermercado o cajero", "s1.l3": "Entrega directa en hoteles y Airbnb en Nosara", "s1.l4": "Sin cargo extra por retrasos de vuelo",
-    "sVip.h": "VIP 4WD de Lujo (Máx. 4 Pax)", "sVip.p": "Hasta 4 pasajeros máximo en SUV 4WD de lujo desde Nosara: $240 a Liberia o $450 a San José.",
-    "sVip.l1": "SUV 4WD de lujo · Máximo 4 pasajeros", "sVip.l2": "Nosara → Liberia (LIR): $240 base", "sVip.l3": "Nosara → San José (SJO): $450 base", "sVip.l4": "Otro destino: contactar por WhatsApp o Correo",
-    "s2.h": "Shuttle Compartido (LIR ⇄ Nosara)", "s2.p": "Shuttle diario económico conectando el Aeropuerto de Liberia (LIR) y hoteles en Nosara.",
+    "sVip.h": "VIP 4WD de Lujo (Máx. 4 Pax)", "sVip.p": "Hasta 4 pasajeros máximo en SUV 4WD de lujo: $240 Nosara a Daniel Oduber (Liberia) o $450 a Juan Santamaría (SJO).",
+    "sVip.l1": "SUV 4WD de lujo · Máximo 4 pasajeros", "sVip.l2": "Nosara → Daniel Oduber (Liberia - LIR): $240", "sVip.l3": "Nosara → Juan Santamaría (SJO): $450", "sVip.l4": "Origen o destino diferente: se abre nota y se adjunta a WhatsApp/Correo",
+    "s2.h": "Shuttle Compartido (LIR ⇄ Nosara)", "s2.p": "Shuttle diario económico conectando el Aeropuerto de Liberia (LIR) y hoteles en Nosara a $80 por persona.",
     "s2.l1": "Sale de Nosara a las 9:00 AM", "s2.l2": "Sale del Aeropuerto de Liberia (LIR) a las 3:00 PM", "s2.l3": "$80 por persona (equipaje + tabla de surf)", "s2.l4": "Reservar con al menos 24 horas de anticipación",
-    "rates.title": "Tarifas Oficiales", "rates.sub": "Precios transparentes basados en tarifas estándar de Nosara. Privado cubre 1–4 pasajeros (+$10 extra); VIP 4WD cubre hasta 4 pasajeros máximo.",
-    "pop": "MÁS POPULAR", "pc1.h": "🚙 Traslados Privados (1–4 Pax)", "pc1.sub": "Tarifa por vehículo · +$10/pax extra", "pc1.foot": "✓ Incluye A/C, monitoreo de vuelo, silla de niño a solicitud y servicio puerta a puerta.",
-    "pcVip.h": "💎 VIP 4WD de Lujo (Máx. 4 Pax)", "pcVip.sub": "SUV 4WD de lujo · Desde Nosara (Máx. 4 pax)", "pcVip.foot": "💎 Solo Liberia ($240) y San José ($450) desde Nosara. Otro destino: contactar por WhatsApp o Correo.",
+    "rates.title": "Tarifas Oficiales", "rates.sub": "Privado y Compartido a $80 por persona de forma proporcional; VIP Luxury 4WD (máx. 4 pax) a $240 Nosara–Daniel Oduber (Liberia) y $450 Nosara–Juan Santamaría (SJO).",
+    "pop": "MÁS POPULAR", "pc1.h": "🚙 Traslados Privados", "pc1.sub": "Tarifa proporcional · $80/persona", "pc1.foot": "✓ Tarifa proporcional de $80 por persona, A/C, monitoreo de vuelo y servicio puerta a puerta.",
+    "pcVip.h": "💎 VIP Luxury 4WD (Máx. 4 Pax)", "pcVip.sub": "SUV 4WD de lujo · Máx. 4 pax · $240 LIR / $450 SJO", "pcVip.foot": "💎 Solo dos tarifas VIP: $240 Nosara–Daniel Oduber y $450 Nosara–Juan Santamaría SJO. Otro origen/destino abre nota para WhatsApp/Correo.",
     "pc2.h": "🚐 Shuttles Compartidos (Por Persona)", "pc2.sub": "Salidas diarias programadas · $80/pax", "pc2.foot": "🕘 $80 por persona. Reservar al menos 24 horas antes.",
     "th.destination": "Destino / Traslado", "th.rate": "Tarifa (USD)", "th.schedule": "Horario",
     "gal.title": "Explora Guanacaste y Nuestra Flota", "gal.sub": "Haz clic en cualquier imagen para ampliarla. Galería interactiva con Nano Banana.",
     "book.title": "Reserva tu Traslado", "book.sub": "Cotizador instantáneo + envío directo por WhatsApp y Correo.",
     "f.name": "Nombre Completo *", "f.phone": "WhatsApp / Teléfono *", "f.email": "Correo Electrónico *", "f.type": "Tipo de Servicio *",
-    "opt.private": "Shuttle Privado (base 1–4 pax)", "opt.vip": "VIP 4WD de Lujo (máx. 4 pax)", "opt.shared": "Shuttle Compartido ($80/persona)",
+    "opt.private": "Shuttle Privado ($80/persona)", "opt.vip": "VIP Luxury 4WD (máx. 4 pax · $240 LIR / $450 SJO)", "opt.shared": "Shuttle Compartido ($80/persona)",
     "f.route": "Selecciona Traslado *", "f.pax": "Pasajeros *", "f.trip": "Tipo de Viaje", "opt.oneway": "Solo Ida", "opt.round": "Ida y Vuelta",
     "f.date": "Fecha del Viaje *", "f.time": "Hora de Recogida / Vuelo", "f.flight": "Aerolínea y N° Vuelo", "f.hotel": "Hotel / Villa",
+    "vipNote.label": "📝 Nota de Origen / Destino VIP 4WD (Diferente a Nosara–Daniel Oduber $240 o Nosara–SJO $450)",
+    "vipNote.sub": "Esta nota se adjuntará automáticamente a tu mensaje de reserva por WhatsApp y Correo.",
     "ret.title": "↩️ Datos del Viaje de Vuelta (Ida y Vuelta)", "ret.date": "Fecha de Vuelta *", "ret.time": "Hora de Vuelta / Vuelo", "ret.flight": "Aerolínea y N° Vuelo de Vuelta",
     "f.notes": "Tablas de surf, silla de bebé o notas", "f.est": "Total Estimado (USD):", "f.agree": "Acepto los", "f.termsLink": "Términos y Condiciones",
     "f.btnWa": "💬 Enviar por WhatsApp", "f.btnEmail": "📧 Enviar por Correo",
@@ -816,8 +843,8 @@ const I18N = {
     "how.2": "Haz clic en <b>Enviar por WhatsApp</b> (o Correo) — tu resumen completo se genera automáticamente.",
     "how.3": "Confirmamos chofer asignado y enviamos confirmación vía WhatsApp y <b>transfernowcr@gmail.com</b>.",
     "how.4": "¡Tu chofer te esperará con un rótulo de <b>TransferNowCR</b> en llegadas!",
-    "vipPop.title": "💎 VIP 4WD de Lujo · Otro Destino",
-    "vipPop.body": "El servicio VIP 4WD desde Nosara solo ofrece tarifas base a Liberia ($240) y San José ($450). Si deseas otro destino, contáctanos por WhatsApp (+506 8537-3973) o Correo (transfernowcr@gmail.com).",
+    "vipPop.title": "💎 VIP Luxury 4WD · Origen o Destino Diferente",
+    "vipPop.body": "El servicio VIP 4WD aplica solo dos tarifas fijas: $240 Nosara a Daniel Oduber (Liberia) y $450 a Juan Santamaría (SJO). Se abrió un campo de nota en el formulario para adjuntar tu origen/destino a WhatsApp o Correo.",
     "pay.title": "Métodos de Pago", "pay.sub": "Opciones flexibles. Envía tu comprobante por WhatsApp (+506 8537-3973) para confirmar tu viaje.",
     "pay.c1h": "Transferencia IBAN Costa Rica", "pay.c1p": "Transferencia bancaria local (USD / CRC)", "pay.copy": "📋 Copiar IBAN",
     "pay.c2p": "Tarjetas internacionales y saldo PayPal", "pay.c2btn": "Pagar con PayPal",
@@ -831,6 +858,7 @@ const I18N = {
 let APP_DATA = JSON.parse(localStorage.getItem('tn_site_data')) || structuredClone(DEFAULT_DATA);
 if (!APP_DATA.vipRoutes || !APP_DATA.vipRoutes.length) APP_DATA.vipRoutes = structuredClone(DEFAULT_DATA.vipRoutes);
 if (!APP_DATA.vipMaxPax) APP_DATA.vipMaxPax = 4;
+if (!APP_DATA.perPersonRate) APP_DATA.perPersonRate = 80;
 
 let currentLang = localStorage.getItem('tn_lang') || 'en';
 let tripPaxState = { outbound: 2, returnTrip: 2 };
@@ -838,6 +866,15 @@ let vipPopupDismissedForText = '';
 
 function getMaxPaxForType(type) {
   return type === 'VIP' ? (APP_DATA.vipMaxPax || 4) : 14;
+}
+
+function getUnitRateForService(type, routeObj) {
+  const baseUnit = Number(APP_DATA.perPersonRate || 80);
+  if (type === 'VIP') {
+    if (routeObj && routeObj.customOnly) return 0;
+    return routeObj && Number(routeObj.price) > 0 ? Number(routeObj.price) : 240;
+  }
+  return baseUnit;
 }
 
 function updatePaxStepperButtons() {
@@ -859,45 +896,107 @@ function clampPaxToServiceType(type) {
   updatePaxStepperButtons();
 }
 
+function openVipCustomNoteBox(mode) {
+  const noteBox = document.getElementById('vipCustomNoteBox');
+  noteBox.classList.add('open');
+  if (mode !== 'silent') {
+    const popup = document.getElementById('vipOtherPopup');
+    const combined = `${document.getElementById('fHotel').value} ${document.getElementById('fNotes').value} ${document.getElementById('fVipCustomNote').value}`.trim();
+    if (!(mode === 'auto' && combined === vipPopupDismissedForText)) {
+      popup.classList.add('open');
+    }
+  }
+}
+
+function hideVipCustomNoteBox() {
+  document.getElementById('vipCustomNoteBox').classList.remove('open');
+  closeVipOtherPopup();
+}
+
+function focusVipCustomNote() {
+  closeVipOtherPopup();
+  const noteBox = document.getElementById('vipCustomNoteBox');
+  noteBox.classList.add('open');
+  const ta = document.getElementById('fVipCustomNote');
+  ta.focus();
+  ta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function isVipCustomRouteSelected() {
+  if (document.getElementById('fType').value !== 'VIP') return false;
+  const idx = parseInt(document.getElementById('fRoute').value || 0, 10);
+  const routeObj = getRoutesForType('VIP')[idx];
+  return Boolean(routeObj && routeObj.customOnly);
+}
+
+function checkVipCustomOriginDestination() {
+  if (document.getElementById('fType').value !== 'VIP') {
+    hideVipCustomNoteBox();
+    return;
+  }
+
+  if (isVipCustomRouteSelected()) {
+    openVipCustomNoteBox('auto');
+    return;
+  }
+
+  const hotelVal = (document.getElementById('fHotel').value || '').toLowerCase();
+  const notesVal = (document.getElementById('fNotes').value || '').toLowerCase();
+  const customNoteVal = (document.getElementById('fVipCustomNote').value || '').toLowerCase();
+  const text = `${hotelVal} ${notesVal} ${customNoteVal}`.trim();
+
+  if (!text) return;
+
+  const allowedHints = ['nosara', 'guiones', 'pelada', 'liberia', 'daniel oduber', 'lir', 'san jose', 'san josé', 'juan santamaria', 'juan santamaría', 'sjo'];
+  const otherKeywords = [
+    'tamarindo', 'samara', 'sámara', 'santa teresa', 'la fortuna', 'arenal',
+    'monteverde', 'manuel antonio', 'papagayo', 'hermosa', 'jaco', 'jacó',
+    'puerto viejo', 'corcovado', 'uvita', 'dominical', 'puntarenas',
+    'heredia', 'alajuela', 'cartago', 'guanacaste', 'other', 'otro', 'different', 'diferente'
+  ];
+
+  const mentionsOther = otherKeywords.some(k => text.includes(k));
+  const hasAllowed = allowedHints.some(k => text.includes(k));
+
+  if (mentionsOther || (!hasAllowed && text.length > 4)) {
+    openVipCustomNoteBox('auto');
+  }
+}
+
 function updateServiceHint() {
   const type = document.getElementById('fType').value;
   const hint = document.getElementById('serviceHint');
   const vipBtn = document.getElementById('vipOtherDestBtn');
+  const unitRate = APP_DATA.perPersonRate || 80;
 
   if (type === 'VIP') {
     hint.textContent = currentLang === 'es'
-      ? '💎 4WD de lujo (máx. 4 pax) · Solo Liberia ($240) o San José ($450) desde Nosara.'
-      : '💎 Luxury 4WD (max 4 pax) · Only Liberia ($240) or San José ($450) from Nosara.';
+      ? '💎 VIP 4WD (máx. 4 pax): $240 Nosara–Daniel Oduber o $450 Nosara–Juan Santamaría (SJO). Otro origen/destino abre nota.'
+      : '💎 VIP 4WD (max 4 pax): $240 Nosara–Daniel Oduber or $450 Nosara–Juan Santamaría (SJO). Different origin/destination opens note.';
     vipBtn.textContent = currentLang === 'es'
-      ? '¿Solicitas otro destino? Ver aviso de contacto'
-      : 'Requesting another destination? See contact notice';
+      ? '¿Origen o destino diferente? Abrir nota VIP'
+      : 'Different origin or destination? Open VIP note';
     vipBtn.style.display = 'inline-block';
+    checkVipCustomOriginDestination();
   } else if (type === 'PRIVATE') {
     hint.textContent = currentLang === 'es'
-      ? '🚙 Base 1–4 pasajeros · +$10 por pasajero extra.'
-      : '🚙 1–4 passengers base · +$10 per extra passenger.';
+      ? `🚙 Shuttle Privado · Tarifa proporcional de $${unitRate} por pasajero.`
+      : `🚙 Private Shuttle · Proportional rate of $${unitRate} per passenger.`;
     vipBtn.style.display = 'none';
-    closeVipOtherPopup();
+    hideVipCustomNoteBox();
   } else {
     hint.textContent = currentLang === 'es'
-      ? '🚐 $80 por pasajero en horarios programados.'
-      : '🚐 $80 per passenger on scheduled departures.';
+      ? `🚐 Shuttle Compartido · $${unitRate} por pasajero en horarios programados.`
+      : `🚐 Shared Shuttle · $${unitRate} per passenger on scheduled departures.`;
     vipBtn.style.display = 'none';
-    closeVipOtherPopup();
+    hideVipCustomNoteBox();
   }
-}
-
-function showVipOtherDestPopup(mode) {
-  const popup = document.getElementById('vipOtherPopup');
-  const combined = `${document.getElementById('fHotel').value} ${document.getElementById('fNotes').value}`.trim();
-  if (mode === 'auto' && combined === vipPopupDismissedForText) return;
-  popup.classList.add('open');
 }
 
 function closeVipOtherPopup() {
   const popup = document.getElementById('vipOtherPopup');
   if (popup.classList.contains('open')) {
-    vipPopupDismissedForText = `${document.getElementById('fHotel').value} ${document.getElementById('fNotes').value}`.trim();
+    vipPopupDismissedForText = `${document.getElementById('fHotel').value} ${document.getElementById('fNotes').value} ${document.getElementById('fVipCustomNote').value}`.trim();
   }
   popup.classList.remove('open');
 }
@@ -907,32 +1006,9 @@ function onRouteChange() {
   const idx = parseInt(document.getElementById('fRoute').value || 0, 10);
   const routeObj = getRoutesForType(type)[idx];
   if (type === 'VIP' && routeObj && routeObj.customOnly) {
-    showVipOtherDestPopup('manual');
+    openVipCustomNoteBox('manual');
   }
   calcQuote();
-}
-
-function checkVipOtherDestination() {
-  if (document.getElementById('fType').value !== 'VIP') return;
-  const hotelVal = (document.getElementById('fHotel').value || '').toLowerCase();
-  const notesVal = (document.getElementById('fNotes').value || '').toLowerCase();
-  const text = `${hotelVal} ${notesVal}`.trim();
-  if (!text) return;
-
-  const allowedHints = ['nosara', 'guiones', 'pelada', 'liberia', 'lir', 'san jose', 'san josé', 'sjo'];
-  const otherDestinationKeywords = [
-    'tamarindo', 'samara', 'sámara', 'santa teresa', 'la fortuna', 'arenal',
-    'monteverde', 'manuel antonio', 'papagayo', 'hermosa', 'jaco', 'jacó',
-    'puerto viejo', 'corcovado', 'uvita', 'dominical', 'puntarenas',
-    'heredia', 'alajuela', 'cartago', 'guanacaste', 'other destination', 'otro destino'
-  ];
-
-  const mentionsOther = otherDestinationKeywords.some(k => text.includes(k));
-  const hasOnlyAllowed = allowedHints.some(k => text.includes(k));
-
-  if (mentionsOther || (!hasOnlyAllowed && text.length > 4)) {
-    showVipOtherDestPopup('auto');
-  }
 }
 
 function onServiceTypeChange() {
@@ -940,7 +1016,6 @@ function onServiceTypeChange() {
   clampPaxToServiceType(type);
   updateServiceHint();
   updateRouteOptions();
-  checkVipOtherDestination();
 }
 
 function onTripDirectionChange() {
@@ -977,13 +1052,14 @@ function toggleLang() {
 }
 
 function renderSiteData() {
+  const unitRate = APP_DATA.perPersonRate || 80;
   document.getElementById('privateRatesBody').innerHTML = APP_DATA.privateRoutes
-    .map(r => `<tr><td>${r.route}</td><td><b>$${r.price}</b></td></tr>`).join('');
+    .map(r => `<tr><td>${r.route}</td><td><b>$${r.price || unitRate}/pax</b></td></tr>`).join('');
   document.getElementById('vipRatesBody').innerHTML = APP_DATA.vipRoutes
     .filter(r => !r.customOnly)
     .map(r => `<tr><td>${r.route}</td><td><b>$${r.price}</b></td></tr>`).join('');
   document.getElementById('sharedRatesBody').innerHTML = APP_DATA.sharedRoutes
-    .map(r => `<tr><td>${r.route}</td><td>${r.schedule}</td><td><b>$${r.price}</b></td></tr>`).join('');
+    .map(r => `<tr><td>${r.route}</td><td>${r.schedule}</td><td><b>$${r.price || unitRate}/pax</b></td></tr>`).join('');
   document.getElementById('galleryGrid').innerHTML = APP_DATA.gallery
     .map(g => `<figure class="gal-item" onclick="openLightbox('${g.url.replace(/'/g,"\\'")}', '${g.title.replace(/'/g,"\\'")}')">
       <img src="${g.url}" alt="${g.title}" loading="lazy">
@@ -1003,10 +1079,11 @@ function updateRouteOptions() {
   const type = document.getElementById('fType').value;
   const sel = document.getElementById('fRoute');
   const list = getRoutesForType(type);
+  const unitRate = APP_DATA.perPersonRate || 80;
   sel.innerHTML = list.map((r, idx) => {
     const label = r.customOnly
-      ? (currentLang === 'es' ? 'Otro destino (Contactar por WhatsApp / Correo)' : r.route)
-      : `${r.route} ($${r.price})`;
+      ? (currentLang === 'es' ? 'Otro origen / destino (Abrir nota VIP)' : r.route)
+      : (type === 'VIP' ? `${r.route} ($${r.price})` : `${r.route} ($${r.price || unitRate}/pax)`);
     return `<option value="${idx}">${label}</option>`;
   }).join('');
   calcQuote();
@@ -1016,13 +1093,10 @@ function computeLegSubtotal(type, legRate, pax) {
   const maxPax = getMaxPaxForType(type);
   const cleanPax = Math.max(1, Math.min(maxPax, parseInt(pax || 1, 10)));
   if (type === 'VIP') {
-    return legRate;
+    return Number(legRate || 0);
   }
-  if (type === 'PRIVATE') {
-    const extraPax = cleanPax > 4 ? (cleanPax - 4) * 10 : 0;
-    return legRate + extraPax;
-  }
-  return legRate * cleanPax;
+  const unitPrice = Number(APP_DATA.perPersonRate || legRate || 80);
+  return unitPrice * cleanPax;
 }
 
 function syncPaxFromInput() {
@@ -1060,6 +1134,7 @@ function renderTripBreakdownTable(type, routeObj, isRound, outboundSub, returnSu
   const tbody = document.getElementById('tripBreakdownBody');
   const noteEl = document.getElementById('tripBreakdownNote');
   const maxPax = getMaxPaxForType(type);
+  const unitRate = Number(APP_DATA.perPersonRate || 80);
   const labelOut = currentLang === 'es' ? 'Viaje 1 (Ida)' : 'Trip 1 (Outbound)';
   const labelRet = currentLang === 'es' ? 'Viaje 2 (Vuelta)' : 'Trip 2 (Return)';
   const retDate = document.getElementById('fReturnDate').value;
@@ -1077,7 +1152,7 @@ function renderTripBreakdownTable(type, routeObj, isRound, outboundSub, returnSu
           <button type="button" class="pax-btn" onclick="adjustTripPax('outbound', 1)" ${tripPaxState.outbound >= maxPax ? 'disabled' : ''} aria-label="Increase users">+</button>
         </div>
       </td>
-      <td><b>${routeObj && routeObj.customOnly ? 'Quote' : '$' + outboundSub}</b></td>
+      <td><b>${routeObj && routeObj.customOnly ? 'Note / Quote' : '$' + outboundSub}</b></td>
     </tr>`
   ];
 
@@ -1091,7 +1166,7 @@ function renderTripBreakdownTable(type, routeObj, isRound, outboundSub, returnSu
           <button type="button" class="pax-btn" onclick="adjustTripPax('returnTrip', 1)" ${tripPaxState.returnTrip >= maxPax ? 'disabled' : ''} aria-label="Increase return users">+</button>
         </div>
       </td>
-      <td><b>${routeObj && routeObj.customOnly ? 'Quote' : '$' + returnSub}</b></td>
+      <td><b>${routeObj && routeObj.customOnly ? 'Note / Quote' : '$' + returnSub}</b></td>
     </tr>`);
   }
 
@@ -1099,19 +1174,19 @@ function renderTripBreakdownTable(type, routeObj, isRound, outboundSub, returnSu
 
   if (currentLang === 'es') {
     if (type === 'VIP') {
-      noteEl.textContent = 'VIP 4WD de lujo: tarifa del vehículo hasta 4 usuarios máx. (Liberia $240 / San José $450 desde Nosara).';
+      noteEl.textContent = 'VIP 4WD (máx. 4 pax): $240 Nosara–Daniel Oduber o $450 Nosara–Juan Santamaría (SJO). Otro origen/destino se adjunta en la nota.';
     } else if (type === 'PRIVATE') {
-      noteEl.textContent = 'Privado: tarifa base cubre 1–4 usuarios; +$10 por usuario adicional en cada viaje.';
+      noteEl.textContent = `Shuttle Privado: $${unitRate} × cantidad de pasajeros en cada viaje.`;
     } else {
-      noteEl.textContent = 'Compartido: $80 por usuario multiplicado por la cantidad de cada viaje.';
+      noteEl.textContent = `Shuttle Compartido: $${unitRate} × cantidad de pasajeros en cada viaje.`;
     }
   } else {
     if (type === 'VIP') {
-      noteEl.textContent = 'VIP Luxury 4WD: vehicle fare up to 4 users max (Liberia $240 / San José $450 from Nosara).';
+      noteEl.textContent = 'VIP 4WD (max 4 pax): $240 Nosara–Daniel Oduber or $450 Nosara–Juan Santamaría (SJO). Other origin/destination attaches via note.';
     } else if (type === 'PRIVATE') {
-      noteEl.textContent = 'Private: base fare covers 1–4 users; +$10 per extra user on each trip.';
+      noteEl.textContent = `Private Shuttle: $${unitRate} × passengers on each trip.`;
     } else {
-      noteEl.textContent = 'Shared: $80 per user multiplied by users on each trip.';
+      noteEl.textContent = `Shared Shuttle: $${unitRate} × passengers on each trip.`;
     }
   }
 }
@@ -1124,15 +1199,13 @@ function calcQuote() {
   const list = getRoutesForType(type);
   const routeObj = list[idx];
 
-  if (routeObj && routeObj.customOnly) {
+  if (type === 'VIP' && routeObj && routeObj.customOnly) {
     renderTripBreakdownTable(type, routeObj, isRound, 0, 0);
-    document.getElementById('estTotal').textContent = currentLang === 'es' ? 'A cotizar' : 'Custom Quote';
+    document.getElementById('estTotal').textContent = currentLang === 'es' ? 'Ver nota / A cotizar' : 'See Note / Quote';
     return 0;
   }
 
-  const fallbackRate = type === 'VIP' ? 240 : (type === 'PRIVATE' ? 180 : 80);
-  const rate = routeObj ? Number(routeObj.price) : fallbackRate;
-
+  const rate = getUnitRateForService(type, routeObj);
   const outboundSub = computeLegSubtotal(type, rate, tripPaxState.outbound);
   const returnSub = isRound ? computeLegSubtotal(type, rate, tripPaxState.returnTrip) : 0;
   const total = outboundSub + returnSub;
@@ -1147,9 +1220,9 @@ function calcQuote() {
 });
 
 function getServiceLabel(type) {
-  if (type === 'VIP') return 'VIP Luxury 4WD (Max 4 Pax)';
+  if (type === 'VIP') return 'VIP Luxury 4WD (Max 4 Pax · $240 LIR / $450 SJO)';
   if (type === 'SHARED') return 'Shared Shuttle ($80/pax)';
-  return 'Private Shuttle';
+  return 'Private Shuttle ($80/pax)';
 }
 
 function buildBookingSummary() {
@@ -1158,10 +1231,13 @@ function buildBookingSummary() {
   const isRound = document.getElementById('fTrip').value === 'ROUND';
   const list = getRoutesForType(type);
   const routeObj = list[idx];
-  const rate = routeObj ? Number(routeObj.price) : (type === 'VIP' ? 240 : (type === 'PRIVATE' ? 180 : 80));
+  const rate = getUnitRateForService(type, routeObj);
   const outboundSub = routeObj && routeObj.customOnly ? 0 : computeLegSubtotal(type, rate, tripPaxState.outbound);
   const returnSub = (isRound && !(routeObj && routeObj.customOnly)) ? computeLegSubtotal(type, rate, tripPaxState.returnTrip) : 0;
   const total = calcQuote();
+
+  const vipCustomNote = (document.getElementById('fVipCustomNote').value || '').trim();
+  const hasVipCustomNote = type === 'VIP' && (Boolean(vipCustomNote) || (routeObj && routeObj.customOnly));
 
   const tripsText = isRound
     ? `Trip 1 (Outbound): ${tripPaxState.outbound} pax ($${outboundSub}) | Trip 2 (Return): ${tripPaxState.returnTrip} pax ($${returnSub})`
@@ -1171,6 +1247,10 @@ function buildBookingSummary() {
     ? `\n• Return Date & Time: ${document.getElementById('fReturnDate').value || 'N/A'} ${document.getElementById('fReturnTime').value || ''}\n• Return Flight #: ${document.getElementById('fReturnFlight').value || 'N/A'}`
     : '';
 
+  const vipNoteBlock = hasVipCustomNote
+    ? `\n• VIP Custom Origin/Destination Note: ${vipCustomNote || 'Different from Nosara–Daniel Oduber ($240) / Nosara–SJO ($450) — details to confirm'}`
+    : '';
+
   return `🌴 *NEW RESERVATION — TransferNowCR*
 • Service: ${getServiceLabel(type)}
 • Transfer: ${routeObj ? routeObj.route : ''}
@@ -1178,9 +1258,9 @@ function buildBookingSummary() {
 • Passengers Breakdown: ${tripsText}
 • Date & Time: ${document.getElementById('fDate').value} ${document.getElementById('fTime').value || ''}
 • Flight #: ${document.getElementById('fFlight').value || 'N/A'}${returnBlock}
-• Hotel / Villa: ${document.getElementById('fHotel').value || 'TBC'}
+• Hotel / Villa: ${document.getElementById('fHotel').value || 'TBC'}${vipNoteBlock}
 • Notes: ${document.getElementById('fNotes').value || 'None'}
-• Estimated Total: ${routeObj && routeObj.customOnly ? 'Custom Quote' : '$' + total + ' USD'}
+• Estimated Total: ${routeObj && routeObj.customOnly ? 'See Note / Custom Quote' : '$' + total + ' USD'}
 
 👤 Name: ${document.getElementById('fName').value}
 📱 Phone: ${document.getElementById('fPhone').value}
@@ -1223,6 +1303,7 @@ async function dispatchEmailToGmail(msg) {
       return_date: document.getElementById('fReturnDate').value || 'N/A',
       return_time: document.getElementById('fReturnTime').value || 'N/A',
       return_flight: document.getElementById('fReturnFlight').value || 'N/A',
+      vip_custom_origin_destination_note: (document.getElementById('fVipCustomNote').value || '').trim() || 'N/A',
       total_quote: document.getElementById('estTotal').textContent,
       reservation_details: msg
     };
@@ -1390,7 +1471,7 @@ function addPrivateRow() {
   document.getElementById('admPrivateList').insertAdjacentHTML('beforeend', `
     <div class="admin-row">
       <input type="text" class="adm-pr-route" placeholder="New Transfer ⇄ Nosara">
-      <input type="number" class="adm-pr-price" value="150">
+      <input type="number" class="adm-pr-price" value="80">
       <span>USD</span>
       <button class="btn-del" onclick="this.parentElement.remove()">✕</button>
     </div>`);
@@ -1448,7 +1529,7 @@ function saveAdminChanges() {
   document.querySelectorAll('#admVipList .admin-row').forEach(row => {
     const route = row.querySelector('.adm-vip-route').value.trim();
     const price = parseFloat(row.querySelector('.adm-vip-price').value) || 0;
-    const isOther = route.toLowerCase().includes('other destination') || route.toLowerCase().includes('otro destino');
+    const isOther = route.toLowerCase().includes('other') || route.toLowerCase().includes('otro');
     if (route) newVip.push({ route, price, ...(isOther ? { customOnly: true } : {}) });
   });
 
@@ -1469,6 +1550,7 @@ function saveAdminChanges() {
 
   APP_DATA = {
     vipMaxPax: 4,
+    perPersonRate: 80,
     privateRoutes: newPrivate,
     vipRoutes: newVip,
     sharedRoutes: newShared,
@@ -1497,6 +1579,7 @@ function exportUpdatedHTML() {
   docClone.querySelector('#adminModal').classList.remove('open');
   docClone.querySelector('#termsModal').classList.remove('open');
   docClone.querySelector('#vipOtherPopup').classList.remove('open');
+  docClone.querySelector('#vipCustomNoteBox').classList.remove('open');
   docClone.querySelector('#mailStatusBox').classList.remove('open');
   docClone.querySelector('#adminBtn').classList.add('admin-hidden');
   docClone.querySelector('#appDataScript').textContent = 'const DEFAULT_DATA = ' + JSON.stringify(APP_DATA, null, 2) + ';';

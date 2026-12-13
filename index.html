@@ -129,6 +129,44 @@
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,115,119,.12); }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media(max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+  /* RESPONSIVE PASSENGERS STEPPER (MOBILE + DESKTOP) */
+  .pax-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pax-input-group input[type="number"] {
+    flex: 1;
+    text-align: center;
+    font-weight: 700;
+  }
+  .pax-adj-btn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 1.5px solid var(--teal);
+    background: #eef8f8;
+    color: var(--teal-dark);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: .15s;
+  }
+  .pax-adj-btn:hover:not(:disabled) {
+    background: var(--teal);
+    color: #fff;
+  }
+  .pax-adj-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+  }
+
   .service-hint { font-size: .8rem; color: #41616a; margin-top: 5px; }
   .link-note-btn { background: none; border: none; color: var(--teal); font-weight: 700; font-size: .8rem; text-decoration: underline; cursor: pointer; padding: 0; margin-top: 4px; display: inline-block; }
 
@@ -413,7 +451,14 @@
           </div>
         </div>
         <div class="row">
-          <div class="field"><label data-i18n="f.pax">Passengers *</label><input type="number" id="fPax" min="1" max="14" value="2" oninput="syncPaxFromInput()" required></div>
+          <div class="field">
+            <label data-i18n="f.pax">Passengers *</label>
+            <div class="pax-input-group">
+              <button type="button" id="paxMinusBtn" class="pax-adj-btn" onclick="adjustTripPax('outbound', -1)" aria-label="Decrease passengers">−</button>
+              <input type="number" id="fPax" min="1" max="14" value="2" oninput="syncPaxFromInput()" required>
+              <button type="button" id="paxPlusBtn" class="pax-adj-btn" onclick="adjustTripPax('outbound', 1)" aria-label="Increase passengers">+</button>
+            </div>
+          </div>
           <div class="field">
             <label data-i18n="f.trip">Trip Direction</label>
             <select id="fTrip" onchange="onTripDirectionChange()">
@@ -795,15 +840,23 @@ function getMaxPaxForType(type) {
   return type === 'VIP' ? (APP_DATA.vipMaxPax || 4) : 14;
 }
 
+function updatePaxStepperButtons() {
+  const type = document.getElementById('fType').value;
+  const maxPax = getMaxPaxForType(type);
+  const minusBtn = document.getElementById('paxMinusBtn');
+  const plusBtn = document.getElementById('paxPlusBtn');
+  if (minusBtn) minusBtn.disabled = tripPaxState.outbound <= 1;
+  if (plusBtn) plusBtn.disabled = tripPaxState.outbound >= maxPax;
+}
+
 function clampPaxToServiceType(type) {
   const maxPax = getMaxPaxForType(type);
   tripPaxState.outbound = Math.max(1, Math.min(maxPax, tripPaxState.outbound || 1));
   tripPaxState.returnTrip = Math.max(1, Math.min(maxPax, tripPaxState.returnTrip || 1));
   const paxInput = document.getElementById('fPax');
   paxInput.max = maxPax;
-  if (parseInt(paxInput.value || 1, 10) > maxPax) {
-    paxInput.value = maxPax;
-  }
+  paxInput.value = tripPaxState.outbound;
+  updatePaxStepperButtons();
 }
 
 function updateServiceHint() {
@@ -976,12 +1029,17 @@ function syncPaxFromInput() {
   const type = document.getElementById('fType').value;
   const maxPax = getMaxPaxForType(type);
   const paxInput = document.getElementById('fPax');
+  if (paxInput.value === '') {
+    updatePaxStepperButtons();
+    return;
+  }
   const val = Math.max(1, Math.min(maxPax, parseInt(paxInput.value || 1, 10)));
   paxInput.value = val;
   tripPaxState.outbound = val;
   if (document.getElementById('fTrip').value === 'ROUND') {
     tripPaxState.returnTrip = Math.min(maxPax, val);
   }
+  updatePaxStepperButtons();
   calcQuote();
 }
 
@@ -993,6 +1051,7 @@ function adjustTripPax(legKey, delta) {
   tripPaxState[legKey] = next;
   if (legKey === 'outbound') {
     document.getElementById('fPax').value = next;
+    updatePaxStepperButtons();
   }
   calcQuote();
 }

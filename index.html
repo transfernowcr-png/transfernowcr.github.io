@@ -423,7 +423,7 @@
       <div class="card">
         <div class="icon">🚙</div>
         <h3 data-i18n="s1.h">Private Transfer (Up to 4 Passengers)</h3>
-        <p data-i18n="s1.p">Private vehicle for up to 4 passengers: $160 base for 1 passenger + $10 per extra passenger.</p>
+        <p data-i18n="s1.p">Private vehicle: $160 base for 1–4 passengers + $10 per extra passenger after 4.</p>
         <ul>
           <li data-i18n="s1.l1">100% flexible departure time</li>
           <li data-i18n="s1.l2">Complimentary grocery/ATM stop on request</li>
@@ -469,13 +469,13 @@
         <span class="popular" data-i18n="pop">MOST POPULAR</span>
         <div class="price-head">
           <h3 data-i18n="pc1.h">🚙 Private Transfer (Up to 4 Passengers)</h3>
-          <small data-i18n="pc1.sub">$160 (1 pax) · +$10 per extra pax (up to 4)</small>
+          <small data-i18n="pc1.sub">$160 (1–4 pax) · +$10 per extra pax after 4</small>
         </div>
         <table>
           <thead><tr><th data-i18n="th.destination">Destination / Transfer</th><th data-i18n="th.rate">Rate (USD)</th></tr></thead>
           <tbody id="privateRatesBody"></tbody>
         </table>
-        <div class="price-foot" data-i18n="pc1.foot">✓ Up to 4 passengers: $160 for 1st pax + $10 per additional passenger (2 pax = $170, 3 pax = $180, 4 pax = $190).</div>
+        <div class="price-foot" data-i18n="pc1.foot">✓ $160 base for 1–4 passengers + $10 per additional passenger after 4 (1–4 pax = $160, 5 pax = $170, 6 pax = $180).</div>
       </div>
 
       <div class="price-card">
@@ -541,7 +541,7 @@
           <div class="field">
             <label data-i18n="f.type">Service Type *</label>
             <select id="fType" onchange="onServiceTypeChange()">
-              <option value="PRIVATE" data-i18n="opt.private">Private Transfer (Up to 4 Passengers · $160 + $10/extra pax)</option>
+              <option value="PRIVATE" data-i18n="opt.private">Private Transfer ($160 for 1–4 Pax · +$10/extra pax after 4)</option>
               <option value="VIP" data-i18n="opt.vip">VIP Luxury 4WD (max 4 pax · $240 LIR / $450 SJO)</option>
               <option value="SHARED" data-i18n="opt.shared">Shared Shuttle ($80/person)</option>
             </select>
@@ -910,7 +910,7 @@
 <script id="appDataScript">
 const DEFAULT_DATA = {
   vipMaxPax: 4,
-  privateMaxPax: 4,
+  privateMaxPax: 14,
   privateBaseRate: 160,
   privateExtraPaxRate: 10,
   perPersonRate: 80,
@@ -962,21 +962,21 @@ const I18N = {
     "hero.wa": "💬 Book via WhatsApp", "hero.rates": "View Rates ↓",
     "b1": "✈️ Real-time Flight Tracking", "b2": "🚙 Luxury 4WD & A/C Vans", "b3": "🏄 Surfboard Friendly", "b4": "🧒 Free Baby/Child Seats",
     "serv.title": "Our Transportation Services", "serv.sub": "Door-to-door comfort from the airport terminal straight to paradise.",
-    "s1.h": "Private Transfer (Up to 4 Passengers)", "s1.p": "Private vehicle for up to 4 passengers: $160 base for 1 passenger + $10 per extra passenger.",
+    "s1.h": "Private Transfer (Up to 4 Passengers)", "s1.p": "Private vehicle: $160 base for 1–4 passengers + $10 per extra passenger after 4.",
     "s1.l1": "100% flexible departure time", "s1.l2": "Complimentary grocery/ATM stop on request", "s1.l3": "Direct hotel & Airbnb drop-off in Nosara", "s1.l4": "No extra fee for flight delays",
     "sVip.h": "VIP Luxury 4WD (Max 4 Pax)", "sVip.p": "Up to 4 passengers maximum in a luxury 4WD SUV: $240 Nosara to Daniel Oduber (Liberia) or $450 to Juan Santamaría (SJO).",
     "sVip.l1": "Luxury 4WD SUV · Strictly max 4 passengers", "sVip.l2": "Nosara → Daniel Oduber (Liberia - LIR): $240", "sVip.l3": "Nosara → Juan Santamaría (SJO): $450", "sVip.l4": "Different origin/destination: note opens & attaches to WhatsApp/Email",
     "s2.h": "Shared Shuttle (LIR ⇄ Nosara)", "s2.p": "Budget-friendly daily shared shuttle connecting Liberia Airport (LIR) and Nosara hotels at $80 per person.",
     "s2.l1": "Departs Nosara at 9:00 AM", "s2.l2": "Departs Liberia Airport (LIR) at 3:00 PM", "s2.l3": "$80 per person (luggage + surfboard space)", "s2.l4": "Reserve at least 24 hours in advance",
     "rates.title": "Official Rates", "rates.sub": "Private & Shared at $80 per person proportionally; VIP Luxury 4WD (max 4 pax) at $240 Nosara–Daniel Oduber (Liberia) and $450 Nosara–Juan Santamaría (SJO).",
-    "pop": "MOST POPULAR", "pc1.h": "🚙 Private Transfer (Up to 4 Passengers)", "pc1.sub": "$160 (1 pax) · +$10 per extra pax (up to 4)", "pc1.foot": "✓ Up to 4 passengers: $160 for 1st pax + $10 per additional passenger (2 pax = $170, 3 pax = $180, 4 pax = $190).",
+    "pop": "MOST POPULAR", "pc1.h": "🚙 Private Transfer (Up to 4 Passengers)", "pc1.sub": "$160 (1–4 pax) · +$10 per extra pax after 4", "pc1.foot": "✓ $160 base for 1–4 passengers + $10 per additional passenger after 4 (1–4 pax = $160, 5 pax = $170, 6 pax = $180).",
     "pcVip.h": "💎 VIP Luxury 4WD (Max 4 Pax)", "pcVip.sub": "Luxury 4WD SUV · Max 4 pax · $240 LIR / $450 SJO", "pcVip.foot": "💎 Only Nosara–Daniel Oduber ($240) and Nosara–Juan Santamaría SJO ($450). Other origin/destination opens a note for WhatsApp/Email.",
     "pc2.h": "🚐 Shared Shuttles (Per Person)", "pc2.sub": "Scheduled daily departures · $80/pax", "pc2.foot": "🕘 $80 per person. Please book at least 24 hours prior.",
     "th.destination": "Destination / Transfer", "th.rate": "Rate (USD)", "th.schedule": "Schedule",
     "gal.title": "Explore Guanacaste & Our Fleet", "gal.sub": "Click any card to zoom in. Visuals curated with Nano Banana interactive gallery.",
     "book.title": "Book Your Transfer", "book.sub": "Instant quote calculator + direct WhatsApp & Email dispatch.",
     "f.name": "Full Name *", "f.phone": "WhatsApp / Phone *", "f.email": "Email Address *", "f.type": "Service Type *",
-    "opt.private": "Private Transfer (Up to 4 Passengers · $160 + $10/extra pax)", "opt.vip": "VIP Luxury 4WD (max 4 pax · $240 LIR / $450 SJO)", "opt.shared": "Shared Shuttle ($80/person)",
+    "opt.private": "Private Transfer ($160 for 1–4 Pax · +$10/extra pax after 4)", "opt.vip": "VIP Luxury 4WD (max 4 pax · $240 LIR / $450 SJO)", "opt.shared": "Shared Shuttle ($80/person)",
     "f.route": "Select Transfer *", "f.pax": "Passengers *", "f.trip": "Trip Direction", "opt.oneway": "One-Way", "opt.round": "Round-Trip",
     "f.date": "Travel Date *", "f.time": "Pickup / Flight Time", "f.flight": "Airline & Flight #", "f.hotel": "Hotel / Villa",
     "vipNote.label": "📝 VIP 4WD Origin / Destination Note (Different from Nosara–Daniel Oduber $240 or Nosara–SJO $450)",
@@ -1008,21 +1008,21 @@ const I18N = {
     "hero.wa": "💬 Reservar por WhatsApp", "hero.rates": "Ver Tarifas ↓",
     "b1": "✈️ Monitoreo de vuelos", "b2": "🚙 4WD de lujo y vans con A/C", "b3": "🏄 Espacio para tablas de surf", "b4": "🧒 Sillas para niños gratis",
     "serv.title": "Nuestros Servicios de Transporte", "serv.sub": "Comodidad puerta a puerta desde la terminal del aeropuerto directo al paraíso.",
-    "s1.h": "Private Transfer (Up to 4 Passengers)", "s1.p": "Vehículo privado hasta 4 pasajeros: $160 base para 1 pasajero + $10 por cada pasajero extra.",
+    "s1.h": "Private Transfer (Up to 4 Passengers)", "s1.p": "Vehículo privado: $160 base de 1 a 4 pasajeros + $10 por cada pasajero extra después de 4.",
     "s1.l1": "Horario de salida 100% flexible", "s1.l2": "Parada cortesía en supermercado o cajero", "s1.l3": "Entrega directa en hoteles y Airbnb en Nosara", "s1.l4": "Sin cargo extra por retrasos de vuelo",
     "sVip.h": "VIP 4WD de Lujo (Máx. 4 Pax)", "sVip.p": "Hasta 4 pasajeros máximo en SUV 4WD de lujo: $240 Nosara a Daniel Oduber (Liberia) o $450 a Juan Santamaría (SJO).",
     "sVip.l1": "SUV 4WD de lujo · Máximo 4 pasajeros", "sVip.l2": "Nosara → Daniel Oduber (Liberia - LIR): $240", "sVip.l3": "Nosara → Juan Santamaría (SJO): $450", "sVip.l4": "Origen o destino diferente: se abre nota y se adjunta a WhatsApp/Correo",
     "s2.h": "Shuttle Compartido (LIR ⇄ Nosara)", "s2.p": "Shuttle diario económico conectando el Aeropuerto de Liberia (LIR) y hoteles en Nosara a $80 por persona.",
     "s2.l1": "Sale de Nosara a las 9:00 AM", "s2.l2": "Sale del Aeropuerto de Liberia (LIR) a las 3:00 PM", "s2.l3": "$80 por persona (equipaje + tabla de surf)", "s2.l4": "Reservar con al menos 24 horas de anticipación",
     "rates.title": "Tarifas Oficiales", "rates.sub": "Privado y Compartido a $80 por persona de forma proporcional; VIP Luxury 4WD (máx. 4 pax) a $240 Nosara–Daniel Oduber (Liberia) y $450 Nosara–Juan Santamaría (SJO).",
-    "pop": "MÁS POPULAR", "pc1.h": "🚙 Private Transfer (Up to 4 Passengers)", "pc1.sub": "$160 (1 pax) · +$10 por pax extra (hasta 4)", "pc1.foot": "✓ Hasta 4 pasajeros: $160 por el 1.er pasajero + $10 por cada pasajero extra (2 pax = $170, 3 pax = $180, 4 pax = $190).",
+    "pop": "MÁS POPULAR", "pc1.h": "🚙 Private Transfer (Up to 4 Passengers)", "pc1.sub": "$160 (1–4 pax) · +$10 por pax extra después de 4", "pc1.foot": "✓ $160 base de 1 a 4 pasajeros + $10 por cada pasajero extra después de 4 (1–4 pax = $160, 5 pax = $170, 6 pax = $180).",
     "pcVip.h": "💎 VIP Luxury 4WD (Máx. 4 Pax)", "pcVip.sub": "SUV 4WD de lujo · Máx. 4 pax · $240 LIR / $450 SJO", "pcVip.foot": "💎 Solo dos tarifas VIP: $240 Nosara–Daniel Oduber y $450 Nosara–Juan Santamaría SJO. Otro origen/destino abre nota para WhatsApp/Correo.",
     "pc2.h": "🚐 Shuttles Compartidos (Por Persona)", "pc2.sub": "Salidas diarias programadas · $80/pax", "pc2.foot": "🕘 $80 por persona. Reservar al menos 24 horas antes.",
     "th.destination": "Destino / Traslado", "th.rate": "Tarifa (USD)", "th.schedule": "Horario",
     "gal.title": "Explora Guanacaste y Nuestra Flota", "gal.sub": "Haz clic en cualquier imagen para ampliarla. Galería interactiva con Nano Banana.",
     "book.title": "Reserva tu Traslado", "book.sub": "Cotizador instantáneo + envío directo por WhatsApp y Correo.",
     "f.name": "Nombre Completo *", "f.phone": "WhatsApp / Teléfono *", "f.email": "Correo Electrónico *", "f.type": "Tipo de Servicio *",
-    "opt.private": "Private Transfer (Up to 4 Passengers · $160 + $10/pax extra)", "opt.vip": "VIP Luxury 4WD (máx. 4 pax · $240 LIR / $450 SJO)", "opt.shared": "Shuttle Compartido ($80/persona)",
+    "opt.private": "Private Transfer ($160 de 1 a 4 Pax · +$10/pax extra después de 4)", "opt.vip": "VIP Luxury 4WD (máx. 4 pax · $240 LIR / $450 SJO)", "opt.shared": "Shuttle Compartido ($80/persona)",
     "f.route": "Selecciona Traslado *", "f.pax": "Pasajeros *", "f.trip": "Tipo de Viaje", "opt.oneway": "Solo Ida", "opt.round": "Ida y Vuelta",
     "f.date": "Fecha del Viaje *", "f.time": "Hora de Recogida / Vuelo", "f.flight": "Aerolínea y N° Vuelo", "f.hotel": "Hotel / Villa",
     "vipNote.label": "📝 Nota de Origen / Destino VIP 4WD (Diferente a Nosara–Daniel Oduber $240 o Nosara–SJO $450)",
@@ -1049,8 +1049,8 @@ const I18N = {
 };
 
 let APP_DATA = JSON.parse(localStorage.getItem('tn_site_data')) || structuredClone(DEFAULT_DATA);
-if (APP_DATA.privateBaseRate === 80) APP_DATA.privateBaseRate = 160;
-if (Array.isArray(APP_DATA.privateRoutes)) APP_DATA.privateRoutes = APP_DATA.privateRoutes.map(r => r.price === 80 ? { ...r, price: 160 } : r);
+if (!APP_DATA.privateBaseRate || APP_DATA.privateBaseRate === 80) APP_DATA.privateBaseRate = 160;
+if (Array.isArray(APP_DATA.privateRoutes)) APP_DATA.privateRoutes = APP_DATA.privateRoutes.map(r => (!r.price || r.price === 80) ? { ...r, price: 160 } : r);
 if (!APP_DATA.vipRoutes || !APP_DATA.vipRoutes.length) APP_DATA.vipRoutes = structuredClone(DEFAULT_DATA.vipRoutes);
 if (!APP_DATA.vipMaxPax) APP_DATA.vipMaxPax = 4;
 if (!APP_DATA.perPersonRate) APP_DATA.perPersonRate = 80;
@@ -1070,6 +1070,9 @@ function getUnitRateForService(type, routeObj) {
   if (type === 'VIP') {
     if (routeObj && routeObj.customOnly) return 0;
     return routeObj && Number(routeObj.price) > 0 ? Number(routeObj.price) : 240;
+  }
+  if (type === 'PRIVATE') {
+    return routeObj && Number(routeObj.price) > 0 ? Number(routeObj.price) : Number(APP_DATA.privateBaseRate || 160);
   }
   return baseUnit;
 }
@@ -1179,8 +1182,8 @@ function updateServiceHint() {
     const baseRate = Number(APP_DATA.privateBaseRate || 160);
     const extraRate = Number(APP_DATA.privateExtraPaxRate || 10);
     hint.textContent = currentLang === 'es'
-      ? `🚙 Servicio Privado (1–4 pax): $${baseRate} base (1 pax) + $${extraRate} por cada pasajero extra.`
-      : `🚙 Private Service (1–4 pax): $${baseRate} base (1 pax) + $${extraRate} per extra passenger.`;
+      ? `🚙 Servicio Privado: $${baseRate} base (1–4 pax) + $${extraRate} por cada pasajero extra después de 4.`
+      : `🚙 Private Service: $${baseRate} base (1–4 pax) + $${extraRate} per extra passenger after 4.`;
     vipBtn.style.display = 'none';
     hideVipCustomNoteBox();
   } else {
@@ -1291,7 +1294,7 @@ function updateRouteOptions() {
       label = `${r.route} ($${r.price})`;
     } else if (type === 'PRIVATE') {
       const baseP = Number(r.price || privBase);
-      label = `${r.route} ($${baseP} + $${privExtra}/extra pax, 1–4 pax)`;
+      label = `${r.route} ($${baseP} for 1–4 pax · +$${privExtra}/extra pax after 4)`;
     } else {
       label = `${r.route} ($${r.price || unitRate}/pax)`;
     }
@@ -1309,7 +1312,7 @@ function computeLegSubtotal(type, legRate, pax) {
   if (type === 'PRIVATE') {
     const baseRate = Number(legRate || APP_DATA.privateBaseRate || 160);
     const extraRate = Number(APP_DATA.privateExtraPaxRate || 10);
-    const extraPax = Math.max(0, cleanPax - 1);
+    const extraPax = Math.max(0, cleanPax - 4);
     return baseRate + (extraPax * extraRate);
   }
   const unitPrice = Number(APP_DATA.perPersonRate || legRate || 80);
@@ -1395,7 +1398,7 @@ function renderTripBreakdownTable(type, routeObj, isRound, outboundSub, returnSu
     } else if (type === 'PRIVATE') {
       const privBase = Number(APP_DATA.privateBaseRate || 160);
       const privExtra = Number(APP_DATA.privateExtraPaxRate || 10);
-      noteEl.textContent = `Servicio Privado (1–4 pax): $${privBase} base (1 pax) + $${privExtra} por cada pasajero extra.`;
+      noteEl.textContent = `Servicio Privado: $${privBase} base (1–4 pax) + $${privExtra} por cada pasajero extra después de 4.`;
     } else {
       noteEl.textContent = `Shuttle Compartido: $${unitRate} × cantidad de pasajeros en cada viaje.`;
     }
@@ -1405,7 +1408,7 @@ function renderTripBreakdownTable(type, routeObj, isRound, outboundSub, returnSu
     } else if (type === 'PRIVATE') {
       const privBase = Number(APP_DATA.privateBaseRate || 160);
       const privExtra = Number(APP_DATA.privateExtraPaxRate || 10);
-      noteEl.textContent = `Private Service (1–4 pax): $${privBase} base (1 pax) + $${privExtra} per extra passenger.`;
+      noteEl.textContent = `Private Service: $${privBase} base (1–4 pax) + $${privExtra} per extra passenger after 4.`;
     } else {
       noteEl.textContent = `Shared Shuttle: $${unitRate} × passengers on each trip.`;
     }
@@ -1443,7 +1446,7 @@ function calcQuote() {
 function getServiceLabel(type) {
   if (type === 'VIP') return 'VIP Luxury 4WD (Max 4 Pax · $240 LIR / $450 SJO)';
   if (type === 'SHARED') return 'Shared Shuttle ($80/pax)';
-  return 'Private Service (1–4 Pax · $80 + $10/extra pax)';
+  return 'Private Transfer ($160 for 1–4 Pax · +$10/extra pax after 4)';
 }
 
 function buildBookingSummary() {
